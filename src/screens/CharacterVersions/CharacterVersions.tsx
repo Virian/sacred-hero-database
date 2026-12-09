@@ -1,6 +1,7 @@
 import { useContext, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { toast } from 'react-toastify';
+import { Tooltip } from 'react-tooltip';
 import clsx from 'clsx';
 import { ChevronRight } from 'lucide-react';
 
@@ -71,6 +72,15 @@ const columnDefinitions: ColumnDefinition<CharacterRow>[] = [
     rowCellClass: styles.numberCell,
   },
   {
+    id: 'hardcore',
+    field: 'isHardcore',
+    width: 70,
+    headerLabel: 'Hardcore',
+    headerCellClass: styles.booleanCell,
+    rowCellClass: styles.booleanCell,
+    cellRenderer: (value) => (value ? 'Yes' : 'No'),
+  },
+  {
     id: 'deaths',
     field: 'deathCount',
     width: 60,
@@ -81,10 +91,19 @@ const columnDefinitions: ColumnDefinition<CharacterRow>[] = [
   {
     id: 'survivalBonus',
     field: 'survivalBonus',
-    width: 100,
-    headerLabel: 'Survival Bonus',
+    width: 50,
+    headerLabel: 'SB',
     headerCellClass: styles.numberCell,
     rowCellClass: styles.numberCell,
+    headerCellRenderer: () => (
+      <span
+        data-tooltip-id="survival-bonus-tooltip"
+        data-tooltip-content="Survival Bonus"
+        data-tooltip-place="top"
+      >
+        SB
+      </span>
+    ),
     cellRenderer: (value) => `${value}%`,
   },
   modifiedDateColumn,
@@ -226,6 +245,7 @@ export const CharacterVersions = () => {
           {selectedVersion && (
             <CharacterOverview
               className={styles.overview}
+              shouldStretchButtons
               id={selectedVersion.id}
               name={characterData?.name}
               characterClass={characterData?.characterClass}
@@ -279,6 +299,7 @@ export const CharacterVersions = () => {
         character&apos;s last saved version, the character and its save data
         will also be deleted.
       </ConfirmModal>
+      <Tooltip id="survival-bonus-tooltip" />
     </div>
   );
 };

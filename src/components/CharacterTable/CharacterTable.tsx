@@ -9,6 +9,7 @@ export interface ColumnDefinition<TRow extends { id: string }, TValue = any> {
   width?: number | string;
   headerCellClass?: string;
   rowCellClass?: string;
+  headerCellRenderer?: () => React.ReactNode;
   cellRenderer?: (value: TValue, row: TRow) => React.ReactNode;
 }
 
@@ -75,7 +76,9 @@ export const CharacterTable = <
             key={columnDefinition.id}
             className={columnDefinition.headerCellClass}
           >
-            {columnDefinition.headerLabel}
+            {columnDefinition.headerCellRenderer
+              ? columnDefinition.headerCellRenderer()
+              : columnDefinition.headerLabel}
           </div>
         ))}
       </div>

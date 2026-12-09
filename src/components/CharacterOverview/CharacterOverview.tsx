@@ -7,11 +7,12 @@ import type { CharacterClass } from '../../enums';
 import styles from './CharacterOverview.module.scss';
 
 interface CharacterOverviewProps {
+  className?: string;
+  shouldStretchButtons?: boolean;
   id: string;
   characterClass?: CharacterClass;
   name?: string;
   level?: number;
-  className?: string;
   levelLabel?: string;
   overviewText?: string;
   onActivate?: (id: string) => void;
@@ -21,6 +22,7 @@ interface CharacterOverviewProps {
 
 export const CharacterOverview = ({
   className = '',
+  shouldStretchButtons = false,
   id,
   characterClass,
   name,
@@ -59,7 +61,9 @@ export const CharacterOverview = ({
       <div className={styles.actions}>
         {onActivate && (
           <Button
-            className={styles.button}
+            className={clsx(styles.button, {
+              [styles.strechedButton]: shouldStretchButtons,
+            })}
             onClick={handleActivate}
           >
             Make active
@@ -68,7 +72,9 @@ export const CharacterOverview = ({
         {onViewVersions && (
           <Button
             variant="secondary"
-            className={styles.button}
+            className={clsx(styles.button, {
+              [styles.strechedButton]: shouldStretchButtons,
+            })}
             onClick={handleViewVersions}
           >
             View versions
@@ -77,7 +83,9 @@ export const CharacterOverview = ({
         {onDelete && (
           <Button
             variant="danger"
-            className={styles.button}
+            className={clsx(styles.button, {
+              [styles.strechedButton]: shouldStretchButtons,
+            })}
             onClick={handleDelete}
           >
             Delete
