@@ -85,6 +85,7 @@ const columnDefinitions: ColumnDefinition<CharacterRow>[] = [
     headerLabel: 'Survival Bonus',
     headerCellClass: styles.numberCell,
     rowCellClass: styles.numberCell,
+    cellRenderer: (value) => `${value}%`,
   },
   modifiedDateColumn,
 ];
