@@ -34,6 +34,23 @@ are separate from the game's active save files; deleting a character from the
 database deletes its saved versions there, while removing a character from a
 slot affects the game's save file.
 
+## Screenshots
+
+See how Sacred Hero Database helps you manage active game slots, browse saved
+characters and versions, and import `.pax` files.
+
+<p><img src="docs/characters.png" alt="Active character slots with populated characters and empty slots" width="800"></p>
+<p><strong>Active characters.</strong> View characters in game slots, back them up, and choose an empty slot for a database character.</p>
+
+<p><img src="docs/database.png" alt="Character database with a selected character and its details" width="800"></p>
+<p><strong>Character database.</strong> Browse your library and inspect the selected character's latest version and details.</p>
+
+<p><img src="docs/versions.png" alt="Character version history with latest and older saves" width="800"></p>
+<p><strong>Version history.</strong> Compare saved versions and make a previous version active.</p>
+
+<p><img src="docs/import.png" alt="Import screen showing successfully imported files and a skipped duplicate" width="800"></p>
+<p><strong>Import saves.</strong> Drag in or browse for save files, then see which were imported and which were already in the database.</p>
+
 ## Download and update the app
 
 The app is currently distributed for 64-bit Windows. Open the
